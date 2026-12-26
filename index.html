@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex"><title>Для Амалии</title>
+<style>
+*{box-sizing:border-box;margin:0}
+body{min-height:100dvh;display:grid;place-items:center;padding:32px 16px;overflow-x:hidden;background:#141414;color:#e8e6e1;font:17px/1.65 system-ui,sans-serif;text-align:center}
+button{font:600 1rem system-ui;cursor:pointer;border:0;color:inherit}
+#env{width:min(300px,84vw);height:190px;position:relative;background:none;perspective:800px}
+#env span{position:absolute;inset:0}
+.back{background:#a99f8c}
+.paper{background:#fffdf7;top:12px!important;left:14px!important;right:14px!important;transition:transform .7s .4s}
+.front{background:#d8cfbb;clip-path:polygon(0 0,50% 58%,100% 0,100% 100%,0 100%)}
+.flap{background:#c8bea8;clip-path:polygon(0 0,100% 0,50% 60%);transform-origin:top;transition:transform .5s,z-index 0s .3s;z-index:2}
+#env b{position:absolute;z-index:3;left:calc(50% - 20px);top:94px;width:40px;height:40px;border-radius:50%;background:#8e2a2a;transition:opacity .2s}
+.open .flap{transform:rotateX(180deg);z-index:0}.open .paper{transform:translateY(-110px)}.open b{opacity:0}
+#hint{margin-top:24px;color:#aaa}
+#card{max-width:540px;background:#f4f0e6;color:#222;padding:28px 22px;text-align:left;animation:in .7s}
+#card p{margin-bottom:14px}
+@keyframes in{from{opacity:0;transform:translateY(40px)}}
+.row{display:flex;gap:10px;margin-top:20px}
+.row button{flex:1;padding:14px;background:#ddd6c6;color:#222;border-radius:4px}
+.row #yes{background:#8e2a2a;color:#fff}
+video{display:block;width:min(360px,100%);max-height:70dvh;margin:0 auto 20px}
+[hidden]{display:none!important}
+</style></head><body>
+<main id="box">
+<button id="env" aria-label="Открыть письмо"><span class="back"></span><span class="paper"></span><span class="front"></span><span class="flap"></span><b></b></button>
+<p id="hint">Котэк, тебе письмо</p>
+</main>
+<div id="card" hidden>
+<p>Привет, Амалия, я надеюсь, что у тебя всё хорошо. Грустно, что Новый год мы встречаем не вместе, я бы очень этого хотел, но цыгане снова спизжили мой ковёр-самолёт, завтра иду их пиздить.</p>
+<p>Вот, надеюсь, что в новом году у тебя всё будет заебися, как и должно быть, и никаких проблем.</p>
+<p>Хотел тебе сказать: за наше, к сожалению, короткое время знакомства мне стало очень с тобой комфортно общаться. Ты реально заебися, поэтому хочу сказать, что я бы хотел с тобой провести все возможные новые годы и праздники вместе. Ты прекрасна и красива, так что задам один вопрос: ты будешь моей девушкой?</p>
+<p>Вооть. Как завершить это письмо, я, к сожалению, не придумал, но про 5 литров пива при встрече не напизжу. Надеюсь, что я тебя научу играть в кс, а ты научишь меня в дотку. Отвечать сразу не обязательно, я подожду.</p>
+<p>Ура, с Новым годом, кошечка)</p>
+<p>Твой Федя<br>P. S. (если ковёр найдётся, прилечу лично)</p>
+<p><small>Я узнаю, какую кнопку ты нажмёшь.</small></p>
+<div class="row"><button id="yes">Да</button><button id="wait">Дай подумать</button></div></div>
+<div id="win" hidden><video src="video.mp4" playsinline controls loop preload="auto"></video><p>Это я сейчас. Напиши мне скорее</p></div>
+<script>
+const HOOK='https://webhook.site/f1343c14-10e0-4f04-9ebf-2fa6b732f378';
+const send=t=>fetch(HOOK,{method:'POST',mode:'no-cors',body:t}).catch(()=>{});
+const $=id=>document.getElementById(id);
+$('env').onclick=()=>{$('env').disabled=true;$('env').classList.add('open');setTimeout(()=>{$('box').hidden=true;$('card').hidden=false},1300)};
+function end(){$('card').hidden=true;$('box').hidden=false;scrollTo(0,0)}
+$('yes').onclick=()=>{send('Амалия ответила: ДА ❤️');$('card').hidden=true;$('win').hidden=false;scrollTo(0,0);$('win').querySelector('video').play().catch(()=>{})};
+$('wait').onclick=()=>{send('Амалия нажала: дай подумать');end();$('box').innerHTML='<p>Я не тороплю. Ты мне дорога при любом ответе.</p><div class="row"><button onclick="location.reload()">Вернуться к письму</button></div>'};
+</script>
+</body></html>
